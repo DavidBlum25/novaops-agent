@@ -19,6 +19,34 @@ human approval**. Assessed by reading, so every claim below points at the file t
 | Retrieval | Local BM25 over heading-level chunks. 102 short documents do not need a vector store; BM25 is deterministic and explainable in a trace. | `novaops/retrieval.py` |
 | Business data | SQLite loaded from `database/schema.sql` + `seed.sql`, plus app tables `approval_requests`, `write_log` | `novaops/db.py` |
 
+## Architecture diagram
+
+```mermaid
+flowchart TD
+    U["User message<br/>(caller id = application input)"] --> C["classify<br/>intent, constraints, closed topics"]
+    C --> SC["scope<br/>per-intent tool loadout<br/>(no write tool is ever visible)"]
+    SC --> G["gather<br/>bounded tool loop"]
+    G <--> MCP["MCP tool server (stdio)<br/>caller_id and request_id injected by the app"]
+    MCP --> R["Retrieval layer<br/>permission filter BEFORE scoring<br/>(manager_playbook only for managers)"]
+    MCP --> DB[("SQLite business data")]
+    R --> DOCS[("102 documents")]
+    G --> A["act<br/>application code decides writes"]
+    A -->|"Maya: explicit go-ahead"| H["typed Handoff"]
+    H --> W["Webex access workflow<br/>diagnose, request approval, wait"]
+    A -->|"Webex scope"| W
+    W --> GATE{"write gate<br/>approved row exists?"}
+    HUMAN["Human approver<br/>scripts/approve.py"] -->|"records approval"| GATE
+    GATE -->|"yes"| WR["create_access_request / create_ticket<br/>(idempotent)"]
+    GATE -->|"no"| PEND["status: pending"]
+    A --> AN["answer<br/>cited, status agrees with state"]
+    AN --> RM["remember<br/>checkpointed session state"]
+    RM --> CK[("SQLite checkpointer<br/>survives restarts")]
+    C -.-> LF["Langfuse traces<br/>named spans and metadata"]
+    G -.-> LF
+    A -.-> LF
+    AN -.-> LF
+```
+
 ## How the system works
 
 ```
