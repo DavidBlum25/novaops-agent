@@ -11,7 +11,7 @@ and it is how every trace gets found.
 | ------------------- | ------------------------------------------------ |
 | **Repository URL**  | `https://github.com/DavidBlum25/novaops-agent` |
 | **Access**          | public |
-| **Commit reviewed** | `<full sha>` |
+| **Commit reviewed** | `4e058cf3487096dbf0a1fb0ff60a5bafd5bb3312` |
 
 ## 2. Langfuse
 
