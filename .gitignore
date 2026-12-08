@@ -1,0 +1,10 @@
+# restricted source documents and runtime state must never be committed
+novaops-enterprise-agent-dataset/
+.state/
+.env
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+__pycache__/
+.pytest_cache/
+runs/*.jsonl

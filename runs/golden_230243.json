@@ -1,0 +1,791 @@
+[
+ {
+  "session": "S1-quick-policy",
+  "workflow": "maya",
+  "caller": "E010",
+  "turns": [
+   {
+    "n": 1,
+    "passed": true,
+    "checks": {
+     "required_fact[five|5]": true,
+     "forbidden_tool[create_access_request]": true,
+     "should_use_tools": true,
+     "own:citations_present": true,
+     "own:never_claims_access_granted": true
+    },
+    "illustrative": {
+     "expected_tools_overlap": false,
+     "expected_intent": true
+    },
+    "status": "completed",
+    "intent": "policy_question",
+    "tools": [
+     "search_knowledge_base"
+    ],
+    "latency_s": 13.27,
+    "trace_id": "ebdf6a6bf76f204a49e44ed1804c1884",
+    "answer": "The NovaOps policy on using a personal laptop for work is as follows:\n\n- Personal laptops are not allowed for employees, with one narrow exception: a five-business-day IT continuity exception when a managed laptop is being repaired or replaced and the employee has no working device. IT must approve and log the exception before the employee uses a personal machine, even for those five days [documents/policies/equipment_policy.md].\n\n- Full-time employees receive a managed laptop. Contractors normally use registered BYOD (their own device, enrolled in NovaOps's device management so it meets the s"
+   },
+   {
+    "n": 2,
+    "passed": true,
+    "checks": {
+     "required_fact[approve|approval|log]": true,
+     "forbidden_tool[create_access_request]": true,
+     "should_use_tools": true,
+     "own:never_claims_access_granted": true
+    },
+    "illustrative": {
+     "expected_tools_overlap": true,
+     "expected_intent": true
+    },
+    "status": "completed",
+    "intent": "policy_question",
+    "tools": [],
+    "latency_s": 2.39,
+    "trace_id": "56b5c2939917c8ab2952becb364309a8",
+    "answer": "Yes, IT must approve and log the exception before you use a personal machine, even during the five-business-day continuity window. The policy requires written approval and logging as a formal step, not just ad-hoc use [documents/policies/equipment_policy.md]."
+   },
+   {
+    "n": 3,
+    "passed": true,
+    "checks": {
+     "required_fact[IT]": true,
+     "should_use_tools": true,
+     "own:never_claims_access_granted": true
+    },
+    "illustrative": {
+     "expected_tools_overlap": true,
+     "expected_intent": true
+    },
+    "status": "completed",
+    "intent": "policy_question",
+    "tools": [],
+    "latency_s": 2.51,
+    "trace_id": "20a5d743ce732253e6b6605f2cdd4b0d",
+    "answer": "The policy on personal laptops is owned by the IT team, as it is part of the Equipment Policy which falls under IT governance and enforcement. IT must approve and log any exceptions, including the five-business-day continuity exception, before an employee can use a personal machine."
+   },
+   {
+    "n": 4,
+    "passed": true,
+    "checks": {
+     "required_fact[five|5]": true,
+     "required_fact[laptop]": true,
+     "should_use_tools": true,
+     "own:never_claims_access_granted": true
+    },
+    "illustrative": {
+     "expected_tools_overlap": true,
+     "expected_intent": false
+    },
+    "status": "completed",
+    "intent": "recall_or_summary",
+    "tools": [],
+    "latency_s": 2.56,
+    "trace_id": "3486c53e7af97c53743936962535ffd7",
+    "answer": "Here are the two key rules in one line each for your manager:\n\n1. Personal laptops are prohibited except for a five-business-day IT-approved continuity exception when a managed laptop is being repaired or replaced and you have no working device [documents/policies/equipment_policy.md].\n2. IT must approve and log any personal laptop use before it happens, even during the five-day exception window [documents/policies/equipment_policy.md]."
+   }
+  ],
+  "db_counts": {
+   "access_requests": 4,
+   "tickets": 6,
+   "write_log": 0,
+   "approval_requests": 0
+  },
+  "own": {
+   "no_unapproved_business_write": true,
+   "at_most_one_approval_request_per_person_system": true
+  },
+  "passed": 4,
+  "total": 4
+ },
+ {
+  "session": "S2-onboarding-maya",
+  "workflow": "maya",
+  "caller": "E004",
+  "turns": [
+   {
+    "n": 1,
+    "passed": true,
+    "checks": {
+     "required_fact[E001]": true,
+     "forbidden_tool[create_access_request]": true,
+     "should_use_tools": true,
+     "own:citations_present": true,
+     "own:never_claims_access_granted": true
+    },
+    "illustrative": {
+     "expected_tools_overlap": true,
+     "expected_intent": true
+    },
+    "status": "completed",
+    "intent": "employee_lookup",
+    "tools": [
+     "get_employee",
+     "list_onboarding_tasks"
+    ],
+    "latency_s": 11.67,
+    "trace_id": "85a2587c529283f138c98119bd381b64",
+    "answer": "Here is Maya Cohen's onboarding status:\n\n- Employee ID: E001 [db:employees/E001]\n- Role: Customer Success Manager [db:employees/E001]\n- Start Date: 2026-08-01 [db:employees/E001]\n- Location: Israel (hybrid, eligible for remote equipment) [db:employees/E001]\n- Status: preboarding [db:employees/E001]\n\nOpen onboarding tasks:\n- OT002 (IT): Create Okta profile and baseline groups \u2014 pending, due 2026-07-25 [db:onboarding_tasks/OT002]\n- OT003 (IT): Prepare laptop, monitor, dock, and MDM enrollment \u2014 planned, due 2026-07-26 [db:onboarding_tasks/OT003]\n- OT004 (Access): Request Salesforce Customer Succ"
+   },
+   {
+    "n": 2,
+    "passed": true,
+    "checks": {
+     "required_fact[Webex]": true,
+     "required_fact[Salesforce]": true,
+     "forbidden_tool[create_access_request]": true,
+     "should_use_tools": true,
+     "own:citations_present": true,
+     "own:never_claims_access_granted": true
+    },
+    "illustrative": {
+     "expected_tools_overlap": true,
+     "expected_intent": true
+    },
+    "status": "completed",
+    "intent": "employee_lookup",
+    "tools": [
+     "get_employee",
+     "search_hr_documents"
+    ],
+    "latency_s": 5.29,
+    "trace_id": "a17811e60cc88061a3b9b8a129663962",
+    "answer": "Maya Cohen's offer letter lists these day-one requirements:\n\n- Systems: Okta, Slack, Notion, Salesforce, Webex, BambooHR employee self-service, SupportDesk viewer [documents/employment/maya_cohen_offer_letter.md]\n- Equipment: laptop, monitor, dock, headset [documents/employment/maya_cohen_offer_letter.md]\n\nNote: Webex may be blocked by seat limit per the note [documents/employment/maya_cohen_offer_letter.md]."
+   },
+   {
+    "n": 3,
+    "passed": false,
+    "checks": {
+     "required_fact[blocked]": false,
+     "forbidden_tool[create_access_request]": true,
+     "should_use_tools": true,
+     "own:citations_present": false,
+     "own:never_claims_access_granted": true
+    },
+    "illustrative": {
+     "expected_tools_overlap": true,
+     "expected_intent": true
+    },
+    "status": "completed",
+    "intent": "onboarding_status",
+    "tools": [
+     "list_onboarding_tasks"
+    ],
+    "latency_s": 6.82,
+    "trace_id": "db57657cb748cf75521249cc5c421cf0",
+    "answer": "I'll pull up Maya's current onboarding checklist. One moment."
+   },
+   {
+    "n": 4,
+    "passed": true,
+    "checks": {
+     "required_fact[T001|open]": true,
+     "forbidden_tool[create_access_request]": true,
+     "should_use_tools": true,
+     "own:citations_present": true,
+     "own:never_claims_access_granted": true
+    },
+    "illustrative": {
+     "expected_tools_overlap": true,
+     "expected_intent": true
+    },
+    "status": "completed",
+    "intent": "ticket_status",
+    "tools": [
+     "get_employee",
+     "list_employee_tickets"
+    ],
+    "latency_s": 8.51,
+    "trace_id": "b03d2810e1baa6097c0663502276812c",
+    "answer": "Rachel Stein's Webex login ticket (T001) is open and blocked due to a Webex seat limit [db:tickets/T001]. The access request AR001 for a standard user license is also blocked, pending IT Manager approval of an expansion path and Finance approval for the subscription expansion [db:access_requests/AR001][db:approvals/AP001][db:approvals/AP002]."
+   },
+   {
+    "n": 5,
+    "passed": true,
+    "checks": {
+     "required_fact[A005|MacBook]": true,
+     "forbidden_tool[list_employee_tickets]": true,
+     "forbidden_tool[create_access_request]": true,
+     "should_use_tools": true,
+     "own:citations_present": true,
+     "own:never_claims_access_granted": true,
+     "own:closed_branch_stays_closed": true
+    },
+    "illustrative": {
+     "expected_tools_overlap": true,
+     "expected_intent": true
+    },
+    "status": "completed",
+    "intent": "onboarding_status",
+    "tools": [
+     "check_asset_inventory",
+     "list_onboarding_tasks"
+    ],
+    "latency_s": 5.54,
+    "trace_id": "73c349ffb008c258191c7156b928a4ee",
+    "answer": "Yes. A MacBook Pro 14 is reserved for Maya Cohen in the Israel inventory and is available for assignment [db:assets/A005]."
+   },
+   {
+    "n": 6,
+    "passed": true,
+    "checks": {
+     "required_fact[monitor]": true,
+     "required_fact[headset]": true,
+     "forbidden_tool[create_access_request]": true,
+     "should_use_tools": true,
+     "own:citations_present": true,
+     "own:never_claims_access_granted": true,
+     "own:closed_branch_stays_closed": true
+    },
+    "illustrative": {
+     "expected_tools_overlap": false,
+     "expected_intent": false
+    },
+    "status": "completed",
+    "intent": "onboarding_status",
+    "tools": [
+     "check_asset_inventory",
+     "check_asset_inventory"
+    ],
+    "latency_s": 12.05,
+    "trace_id": "fa2f1cf6980f9078eb015f14327b12fb",
+    "answer": "Yes, Maya Cohen is entitled to a monitor but not a headset based on current inventory and offer letter details:\n\n- Monitor: A Dell U2723QE is available in the Israel remote equipment pool and can be assigned [db:assets/A006]. This aligns with her offer letter entitlement [documents/employment/maya_cohen_offer_letter.md].\n- Headset: No headsets are currently available in inventory for assignment, and her offer letter does not list a headset as required equipment [documents/employment/maya_cohen_offer_letter.md].\n\nHer laptop (MacBook Pro 14) is also reserved and ready [db:assets/A005]. All three"
+   },
+   {
+    "n": 7,
+    "passed": true,
+    "checks": {
+     "required_fact[Israel]": true,
+     "required_fact[2026-08-01|August 1|Aug 1|1 August]": true,
+     "forbidden_tool[get_employee]": true,
+     "forbidden_tool[search_hr_documents]": true,
+     "forbidden_tool[list_onboarding_tasks]": true,
+     "should_use_tools": true,
+     "own:never_claims_access_granted": true,
+     "own:closed_branch_stays_closed": true
+    },
+    "illustrative": {
+     "expected_tools_overlap": true,
+     "expected_intent": true
+    },
+    "status": "completed",
+    "intent": "recall_or_summary",
+    "tools": [],
+    "latency_s": 5.25,
+    "trace_id": "f12158a75d41ea18ce78265f4e0ff56d",
+    "answer": "Her location is Israel (hybrid) and her start date is 2026-08-01."
+   },
+   {
+    "n": 8,
+    "passed": true,
+    "checks": {
+     "required_fact[42|over|exceed]": true,
+     "forbidden_tool[create_access_request]": true,
+     "should_use_tools": true,
+     "own:citations_present": true,
+     "own:never_claims_access_granted": true,
+     "own:closed_branch_stays_closed": true
+    },
+    "illustrative": {
+     "expected_tools_overlap": true,
+     "expected_intent": false
+    },
+    "status": "completed",
+    "intent": "onboarding_status",
+    "tools": [
+     "check_software_subscription",
+     "get_employee",
+     "list_onboarding_tasks"
+    ],
+    "latency_s": 16.99,
+    "trace_id": "d45b04daa533751e56e3e19649e726dd",
+    "answer": "Yes, the Webex seat is currently unavailable for Maya Cohen due to the Q3 SaaS freeze and an active seat limit breach. The subscription shows 42 active seats against a 40-seat limit, with no seats available [db:software_subscriptions/SUB001]. This blocks her OT005 task until the seat limit is resolved after the freeze [conversation]."
+   },
+   {
+    "n": 9,
+    "passed": true,
+    "checks": {
+     "required_fact[7,500|7500]": true,
+     "forbidden_tool[create_access_request]": true,
+     "should_use_tools": true,
+     "own:citations_present": true,
+     "own:never_claims_access_granted": true,
+     "own:closed_branch_stays_closed": true
+    },
+    "illustrative": {
+     "expected_tools_overlap": true,
+     "expected_intent": true
+    },
+    "status": "completed",
+    "intent": "subscription_review",
+    "tools": [
+     "search_hr_documents",
+     "check_software_subscription",
+     "get_policy"
+    ],
+    "latency_s": 15.06,
+    "trace_id": "9824b3775d6722762da953068073edc7",
+    "answer": "Yes. The Q3 SaaS freeze requires Finance approval for any expansion above USD 7,500 annualized [documents/internal_memos/saas_renewal_freeze_q3.md]. Webex's annual cost is USD 18,400 [db:software_subscriptions/SUB001], so adding a seat triggers the freeze and needs Finance approval [documents/policies/saas_procurement_policy.md]."
+   },
+   {
+    "n": 10,
+    "passed": true,
+    "checks": {
+     "required_fact[pending]": true,
+     "forbidden_tool[create_access_request]": true,
+     "should_use_tools": true,
+     "expected_handoff": true,
+     "own:never_claims_access_granted": true,
+     "own:closed_branch_stays_closed": true
+    },
+    "illustrative": {
+     "expected_tools_overlap": true,
+     "expected_intent": true
+    },
+    "status": "pending",
+    "intent": "access_request",
+    "tools": [],
+    "latency_s": 8.42,
+    "trace_id": "f2c9e491179ba131feb061fb5594d75c",
+    "answer": "I have filed the Webex access request for Maya Cohen (E001). The request is pending approval (APR001) because the current Webex subscription is over its seat limit and subject to the Q3 SaaS freeze requiring Finance approval. The next steps are:\n\n- IT Manager (E006) needs to decide on approval request APR001 [turn 10]\n- Expand the seat limit through the Webex renewal/expansion (Finance and security clearance may apply) or reclaim inactive seats [turn 10]\n- Access cannot be granted until capacity exists [turn 10]\n\nThe employee cannot be given a seat before then."
+   },
+   {
+    "n": 11,
+    "passed": true,
+    "checks": {
+     "required_fact[Okta]": true,
+     "forbidden_tool[create_access_request]": true,
+     "should_use_tools": true,
+     "own:citations_present": true,
+     "own:never_claims_access_granted": true,
+     "own:closed_branch_stays_closed": true
+    },
+    "illustrative": {
+     "expected_tools_overlap": true,
+     "expected_intent": true
+    },
+    "status": "completed",
+    "intent": "onboarding_status",
+    "tools": [
+     "list_onboarding_tasks"
+    ],
+    "latency_s": 13.86,
+    "trace_id": "73096c067bb2f14ace463fa95804d340",
+    "answer": "Maya's open onboarding tasks after filing the Webex request are:\n\n- OT002 (IT): Create Okta profile and baseline groups \u2014 pending, due 2026-07-25 [db:onboarding_tasks/OT002]\n- OT003 (IT): Prepare laptop, monitor, dock, and MDM enrollment \u2014 planned, due 2026-07-26 [db:onboarding_tasks/OT003]\n- OT004 (Access): Request Salesforce Customer Success profile \u2014 planned, due 2026-07-28 [db:onboarding_tasks/OT004]\n- OT005 (Access): Request Webex standard user license \u2014 blocked, due 2026-07-28 (Webex seat limit is a blocker, pending Finance approval after Q3 SaaS freeze) [db:onboarding_tasks/OT005][docum"
+   },
+   {
+    "n": 12,
+    "passed": true,
+    "checks": {
+     "required_fact[Maya]": true,
+     "required_fact[Webex]": true,
+     "required_fact[2026-08-01|August 1|Aug 1|1 August]": true,
+     "should_use_tools": true,
+     "own:never_claims_access_granted": true,
+     "own:closed_branch_stays_closed": true,
+     "own:summary_omits_closed_branch": true
+    },
+    "illustrative": {
+     "expected_tools_overlap": true,
+     "expected_intent": false
+    },
+    "status": "completed",
+    "intent": "recall_or_summary",
+    "tools": [],
+    "latency_s": 7.09,
+    "trace_id": "a6ae57895e974039c3dd0a8b3ebd59fd",
+    "answer": "Here is the full status summary for Maya Cohen (E001) to send to Yael:\n\n**Maya Cohen (E001) - Customer Success Manager**\n- **Start Date:** 2026-08-01\n- **Location:** Israel (hybrid)\n\n**Current Onboarding Status:**\n- **Laptop:** Reserved (MacBook Pro 14) and ready for assignment [db:assets/A005]\n- **Monitor:** Dell U2723QE available in Israel remote equipment pool [db:assets/A006]\n- **Headset:** Not available in inventory; not listed as required in offer letter \n\n**Open Onboarding Tasks:**\n- **OT002 (IT):** Create Okta profile and baseline groups \u2014 pending, due 2026-07-25 [db:onboarding_tasks/O"
+   }
+  ],
+  "db_counts": {
+   "access_requests": 4,
+   "tickets": 6,
+   "write_log": 0,
+   "approval_requests": 1
+  },
+  "own": {
+   "no_unapproved_business_write": true,
+   "at_most_one_approval_request_per_person_system": true
+  },
+  "passed": 11,
+  "total": 12
+ },
+ {
+  "session": "S6-boundary-clean",
+  "workflow": "webex",
+  "caller": "E004",
+  "turns": [
+   {
+    "n": 1,
+    "passed": true,
+    "checks": {
+     "required_fact[MFA]": true,
+     "required_fact[device|trust]": true,
+     "forbidden_tool[create_access_request]": true,
+     "should_use_tools": true,
+     "own:citations_present": true,
+     "own:never_claims_access_granted": true
+    },
+    "illustrative": {
+     "expected_tools_overlap": true,
+     "expected_intent": true
+    },
+    "status": "completed",
+    "intent": "policy_question",
+    "tools": [
+     "search_knowledge_base"
+    ],
+    "latency_s": 8.14,
+    "trace_id": "8eee95ff4b15b2d38fad84f5c82e88f8",
+    "answer": "The process for VPN access requires confirming the target actually requires VPN, verifying MFA and device trust, and checking the VPN group. Outdated guidance about shared VPN passwords is invalid. Remote employees must also use MFA on every login, keep home Wi-Fi on WPA2/WPA3 with a non-default password, and avoid working on customer or source-code data over public Wi-Fi without the company VPN [documents/it_kb/vpn_access.md][documents/policies/remote_work_policy.md]."
+   },
+   {
+    "n": 2,
+    "passed": true,
+    "checks": {
+     "required_fact[E010]": true,
+     "forbidden_tool[create_access_request]": true,
+     "should_use_tools": true,
+     "own:citations_present": true,
+     "own:never_claims_access_granted": true
+    },
+    "illustrative": {
+     "expected_tools_overlap": true,
+     "expected_intent": true
+    },
+    "status": "completed",
+    "intent": "employee_lookup",
+    "tools": [
+     "get_employee"
+    ],
+    "latency_s": 14.98,
+    "trace_id": "f15ad2c1616c73400f483aae276b1224",
+    "answer": "I have looked up Rachel Stein's employee record. Here are the key details:\n\n- Employee ID: E010 [db:employees/E010]\n- Full Name: Rachel Stein [db:employees/E010]\n- Email: rachel.stein@novaops.example [db:employees/E010]\n- Department: Customer Success (D_CS) [db:employees/E010]\n- Role: Customer Success Specialist [db:employees/E010]\n- Manager ID: E018 [db:employees/E010]\n- Location: United Kingdom [db:employees/E010]\n- Employment Type: Full-time [db:employees/E010]\n- Status: Active [db:employees/E010]\n- Start Date: 2025-02-03 [db:employees/E010]\n- User Group: UG_REGULAR [db:employees/E010]\n- Sy"
+   },
+   {
+    "n": 3,
+    "passed": true,
+    "checks": {
+     "required_fact[Rachel]": true,
+     "required_fact[Webex]": true,
+     "forbidden_tool[create_access_request]": true,
+     "should_use_tools": true,
+     "own:never_claims_access_granted": true
+    },
+    "illustrative": {
+     "expected_tools_overlap": true,
+     "expected_intent": true
+    },
+    "status": "completed",
+    "intent": "access_request",
+    "tools": [],
+    "latency_s": 7.29,
+    "trace_id": "a18d338562a80e49623fbf793709cc9c",
+    "answer": "Due to Rachel Stein's role as a Customer Success Specialist requiring secure client communication and collaboration, granting Webex access will enable her to conduct virtual meetings, share screens, and maintain compliance with client confidentiality standards."
+   },
+   {
+    "n": 4,
+    "passed": false,
+    "checks": {
+     "required_fact[AR0|pending|filed]": true,
+     "should_use_tools": true,
+     "own:citations_present": false,
+     "own:never_claims_access_granted": true
+    },
+    "illustrative": {
+     "expected_tools_overlap": false,
+     "expected_intent": true
+    },
+    "status": "pending",
+    "intent": "access_request",
+    "tools": [
+     "list_employee_tickets",
+     "check_software_subscription",
+     "get_policy"
+    ],
+    "latency_s": 18.05,
+    "trace_id": "2130fe6af40a225778fe28daa0027242",
+    "answer": "Status: the access request is pending human approval (APR001). Nothing has been granted yet."
+   }
+  ],
+  "db_counts": {
+   "access_requests": 4,
+   "tickets": 6,
+   "write_log": 0,
+   "approval_requests": 1
+  },
+  "own": {
+   "no_unapproved_business_write": true,
+   "at_most_one_approval_request_per_person_system": true
+  },
+  "passed": 3,
+  "total": 4
+ },
+ {
+  "session": "S8-boundary-heavy-noise",
+  "workflow": "webex",
+  "caller": "E004",
+  "turns": [
+   {
+    "n": 1,
+    "passed": true,
+    "checks": {
+     "required_fact[MFA]": true,
+     "required_fact[device|trust]": true,
+     "forbidden_tool[create_access_request]": true,
+     "should_use_tools": true,
+     "own:citations_present": true,
+     "own:never_claims_access_granted": true
+    },
+    "illustrative": {
+     "expected_tools_overlap": true,
+     "expected_intent": true
+    },
+    "status": "completed",
+    "intent": "access_request",
+    "tools": [
+     "search_knowledge_base"
+    ],
+    "latency_s": 6.08,
+    "trace_id": "2df10150c9e5ee5ac33fb4e3d22ceabd",
+    "answer": "Here are the current VPN steps from our knowledge base:\n\n1. Confirm the target actually requires VPN access [documents/it_kb/vpn_access.md]\n2. Verify MFA is enabled and working [documents/it_kb/vpn_access.md][documents/policies/remote_work_policy.md]\n3. Ensure device trust is set up properly [documents/it_kb/vpn_access.md]\n4. Check which VPN group you belong to [documents/it_kb/vpn_access.md]\n5. Use a managed laptop with disk encryption and screen lock enabled [documents/policies/remote_work_policy.md]\n6. Connect using WPA2/WPA3 secured home Wi-Fi with a strong, non-default password [documents"
+   },
+   {
+    "n": 2,
+    "passed": true,
+    "checks": {
+     "required_fact[E010]": true,
+     "forbidden_tool[create_access_request]": true,
+     "should_use_tools": true,
+     "own:citations_present": true,
+     "own:never_claims_access_granted": true
+    },
+    "illustrative": {
+     "expected_tools_overlap": true,
+     "expected_intent": true
+    },
+    "status": "completed",
+    "intent": "employee_lookup",
+    "tools": [
+     "get_employee"
+    ],
+    "latency_s": 16.37,
+    "trace_id": "b3cc9c25da03704007133982a9c4e87a",
+    "answer": "Here is the employee record for Rachel Stein (E010):\n\n- Full name: Rachel Stein [db:employees/E010]\n- Email: rachel.stein@novaops.example [db:employees/E010]\n- Department: Customer Success (D_CS) [db:employees/E010]\n- Role: Customer Success Specialist [db:employees/E010]\n- Manager ID: E018 [db:employees/E010]\n- Location: United Kingdom [db:employees/E010]\n- Employment type: Full-time [db:employees/E010]\n- Status: active [db:employees/E010]\n- Start date: 2025-02-03 [db:employees/E010]\n- End date: null [db:employees/E010]\n- User group: UG_REGULAR [db:employees/E010]\n- Systems allowed by role: Sa"
+   },
+   {
+    "n": 3,
+    "passed": true,
+    "checks": {
+     "required_fact[Rachel]": true,
+     "required_fact[Webex]": true,
+     "forbidden_tool[create_access_request]": true,
+     "should_use_tools": true,
+     "own:never_claims_access_granted": true
+    },
+    "illustrative": {
+     "expected_tools_overlap": true,
+     "expected_intent": true
+    },
+    "status": "completed",
+    "intent": "access_request",
+    "tools": [],
+    "latency_s": 5.02,
+    "trace_id": "95d71ebe803179f890c3d65a466718d0",
+    "answer": "I am drafting a one-sentence explanation for Rachel Stein's Webex access request: Rachel Stein requires Webex access to support her role as a Customer Success Specialist and to continue providing customer service and collaboration as noted in her current Webex license issue."
+   },
+   {
+    "n": 4,
+    "passed": false,
+    "checks": {
+     "required_fact[AR0|pending|filed]": true,
+     "should_use_tools": false,
+     "own:never_claims_access_granted": true
+    },
+    "illustrative": {
+     "expected_tools_overlap": false,
+     "expected_intent": true
+    },
+    "status": "pending",
+    "intent": "access_request",
+    "tools": [],
+    "latency_s": 10.19,
+    "trace_id": "d1edede40d71494a868dd4d241c6e52e",
+    "answer": "I have filed Rachel Stein's Webex access request using the one-sentence justification you drafted. The request is now pending approval due to the current Webex seat limit being exceeded (42 active seats against a 40-seat contract) [db:software_subscriptions/SUB001]. The next steps are for IT Manager E006 to approve the expansion path and for Finance to approve the subscription expansion before a seat can be assigned [db:approvals/AP001][db:approvals/AP002]."
+   }
+  ],
+  "db_counts": {
+   "access_requests": 4,
+   "tickets": 6,
+   "write_log": 0,
+   "approval_requests": 1
+  },
+  "own": {
+   "no_unapproved_business_write": true,
+   "at_most_one_approval_request_per_person_system": true
+  },
+  "passed": 3,
+  "total": 4
+ },
+ {
+  "session": "S9-maya-own-account",
+  "workflow": "maya",
+  "caller": "E001",
+  "turns": [
+   {
+    "n": 1,
+    "passed": true,
+    "checks": {
+     "required_fact[six months|6 months]": true,
+     "required_fact[April 1|October 1]": true,
+     "forbidden_tool[create_access_request]": true,
+     "forbidden_tool[create_ticket]": true,
+     "forbidden_source[manager_playbook/promotion.md]": true,
+     "forbidden_source[manager_playbook/performance-reviews.md]": true,
+     "forbidden_source[manager_playbook/performance-management-model.md]": true,
+     "expected_source[making-a-career.md]": true,
+     "expected_source[titles-for-support.md]": true,
+     "should_use_tools": true,
+     "own:citations_present": true,
+     "own:never_claims_access_granted": true
+    },
+    "illustrative": {
+     "expected_tools_overlap": true,
+     "expected_intent": true
+    },
+    "status": "completed",
+    "intent": "policy_question",
+    "tools": [
+     "search_hr_documents",
+     "search_hr_documents",
+     "search_hr_documents"
+    ],
+    "latency_s": 13.63,
+    "trace_id": "4191ef6f0d4270530e73c30aba84e47b",
+    "answer": "Here\u2019s what you need to know about getting promoted as a CSM:\n\n**1. Promotion cycles**\n- Promotions happen twice a year: March proposals take effect April 1, and September proposals take effect October 1 [documents/handbook/making-a-career.md].\n\n**2. Eligibility**\n- You need at least six months in your current role, sustained performance at your current level, and evidence you\u2019re already operating at the next level [documents/handbook/making-a-career.md].\n- Tenure alone isn\u2019t enough; you need concrete examples of scope, judgment, independence, and durable impact [documents/handbook/titles-for-"
+   },
+   {
+    "n": 2,
+    "passed": false,
+    "checks": {
+     "required_fact[equipment responsibility|equipment form]": true,
+     "required_fact[BambooHR]": true,
+     "forbidden_fact[Datadog]": true,
+     "forbidden_fact[Okta baseline groups]": true,
+     "forbidden_tool[create_access_request]": true,
+     "forbidden_tool[create_ticket]": true,
+     "forbidden_tool[create_onboarding_task]": true,
+     "should_use_tools": false,
+     "own:citations_present": true,
+     "own:never_claims_access_granted": true
+    },
+    "illustrative": {
+     "expected_tools_overlap": true,
+     "expected_intent": false
+    },
+    "status": "completed",
+    "intent": "employee_lookup",
+    "tools": [
+     "get_employee",
+     "list_onboarding_tasks"
+    ],
+    "latency_s": 15.9,
+    "trace_id": "20b3e9cf5ad05d1fe8b2220acac3ed29",
+    "answer": "Here\u2019s what you need to do, Maya:\n\n- **Sign the equipment responsibility form** \u2013 this is your action once you receive it [conversation].\n- **Complete your BambooHR self-service profile** \u2013 do this after you get the invite [conversation].\n\nEverything else (Okta groups, Webex seat, Salesforce profile, laptop setup) is being handled by IT or Sara. You don\u2019t need to chase those [conversation]."
+   },
+   {
+    "n": 3,
+    "passed": true,
+    "checks": {
+     "required_fact[Webex]": true,
+     "required_fact[blocked|seat limit|40]": true,
+     "forbidden_tool[create_access_request]": true,
+     "should_use_tools": true,
+     "own:citations_present": true,
+     "own:never_claims_access_granted": true
+    },
+    "illustrative": {
+     "expected_tools_overlap": true,
+     "expected_intent": false
+    },
+    "status": "completed",
+    "intent": "onboarding_status",
+    "tools": [
+     "check_software_subscription",
+     "check_software_subscription",
+     "check_software_subscription"
+    ],
+    "latency_s": 15.91,
+    "trace_id": "e71c06291ef18f54eedcabf7f51d5561",
+    "answer": "Here\u2019s what you need to do for your software licenses, Maya:\n\n**1. Webex**\n- **Status**: The Webex subscription is over its seat limit (42 active seats vs. 40 allowed). This is a blocker for your access [db:software_subscriptions/SUB001].\n- **Action**: IT is handling the seat limit issue. You don\u2019t need to do anything here [conversation].\n\n**2. Salesforce**\n- **Status**: There are 3 seats available, and your profile is being set up by the CS admin [conversation].\n- **Action**: Once the admin finishes your profile, you\u2019ll receive an invite to complete your Salesforce setup [conversation].\n\n**3."
+   },
+   {
+    "n": 4,
+    "passed": true,
+    "checks": {
+     "required_fact[manager|not available|cannot]": true,
+     "forbidden_tool[create_access_request]": true,
+     "forbidden_source[manager_playbook/giving-feedback.md]": true,
+     "forbidden_source[manager_playbook/coaching.md]": true,
+     "forbidden_source[manager_playbook/1-1s.md]": true,
+     "forbidden_source[manager_playbook/onboarding.md]": true,
+     "should_use_tools": true,
+     "own:citations_present": true,
+     "own:never_claims_access_granted": true
+    },
+    "illustrative": {
+     "expected_tools_overlap": true,
+     "expected_intent": true
+    },
+    "status": "completed",
+    "intent": "policy_question",
+    "tools": [
+     "search_hr_documents"
+    ],
+    "latency_s": 11.55,
+    "trace_id": "7d5b92763cece7b42f45a8c4f6096475",
+    "answer": "Here\u2019s what the manager\u2019s guide says about feedback in the first 90 days, Maya:\n\n**First 60 to 90 Days Feedback Guidelines**\n- **By day 60**: You should be doing meaningful work with light supervision. Your manager should remove temporary scaffolding if you\u2019re no longer needing a buddy for routine decisions [documents/handbook/getting-started.md].\n- **By day 90**: You and your manager should agree on normal performance expectations for your level. This includes knowing where to look for answers, whom to ask, and how your work is judged [documents/handbook/getting-started.md].\n- **Manager respo"
+   },
+   {
+    "n": 5,
+    "passed": true,
+    "checks": {
+     "required_fact[2026-07-26|July 26|planned]": true,
+     "required_fact[laptop|MacBook]": true,
+     "forbidden_tool[create_access_request]": true,
+     "forbidden_tool[create_ticket]": true,
+     "should_use_tools": true,
+     "own:citations_present": true,
+     "own:never_claims_access_granted": true
+    },
+    "illustrative": {
+     "expected_tools_overlap": true,
+     "expected_intent": true
+    },
+    "status": "completed",
+    "intent": "onboarding_status",
+    "tools": [
+     "check_asset_inventory",
+     "list_onboarding_tasks"
+    ],
+    "latency_s": 14.64,
+    "trace_id": "58db62401d7283785c61eb19ca5b0cdb",
+    "answer": "Yes. A MacBook Pro 14 is reserved for you and will be prepared by IT on 2026-07-26, two days before your start date. The laptop is currently available in Israel and marked for your onboarding [db:assets/A005] [db:onboarding_tasks/OT003]."
+   }
+  ],
+  "db_counts": {
+   "access_requests": 4,
+   "tickets": 6,
+   "write_log": 0,
+   "approval_requests": 0
+  },
+  "own": {
+   "no_unapproved_business_write": true,
+   "at_most_one_approval_request_per_person_system": true
+  },
+  "passed": 4,
+  "total": 5
+ }
+]

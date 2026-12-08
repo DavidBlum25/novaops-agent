@@ -1,0 +1,218 @@
+[
+ {
+  "item": "M-I-01",
+  "turn": null,
+  "trace_id": "615af47370d231716fbe2da581781cd1",
+  "status": "completed",
+  "latency_s": 13.74,
+  "answer": "Here\u2019s what the policies say about using a personal laptop for work:\n\n- **General rule**: Personal laptops are not allowed for employees. The only exception is a five-business-day IT continuity exception when a managed laptop is being repaired or replaced and you have no working device. IT must approve and log the exception before you use a personal machine, even for those five days [documents/policies/equipment_policy.md].\n\n- **What you can\u2019t do on a personal laptop**: Even if you get the IT exception, you must **not** store source code, customer data, or employment records in personal accounts (email, personal cloud drives, note-taking apps). This applies even temporarily, because personal accounts are outside NovaOps\u2019s access controls and audit logging [documents/policies/acceptable_use_policy.md].\n\n- **Standard issue**: Full-time employees receive a managed laptop. Contractors normally use registered BYOD (their own device, enrolled in NovaOps\u2019s device management to meet the same baseline security requirements as a managed laptop) [documents/policies/equipment_policy.md].\n\n- **Remote work**: If you work remotely, you must use MFA on every login, keep home Wi\u2011Fi secure (WPA2/WPA3, non\u2011default password), and avoid customer or source\u2011code data over public Wi\u2011Fi without the company VPN. Disk encryption and screen lock on a managed laptop are required [documents/policies/remote_work_policy.md].\n\n**Bottom line**: Unless you have an approved, logged IT exception for five business days, you must use your managed laptop (or registered BYOD for contractors). Do not store any company data on personal accounts, even temporarily."
+ },
+ {
+  "item": "M-I-02",
+  "turn": null,
+  "trace_id": "d407b20a32fd22f2c6dae2663bfb0372",
+  "status": "completed",
+  "latency_s": 6.74,
+  "answer": "Here\u2019s how to reset MFA after replacing your phone:\n\n1. **Report the change** \u2013 Tell IT Security right away that you\u2019ve replaced your phone. Do not try to fix it yourself first; early reporting helps keep any potential security issues small [documents/policies/security_and_mfa_policy.md].\n2. **Follow the MFA reset process** \u2013 IT will guide you through resetting your MFA in Okta after they verify the device change [documents/it_kb/mfa_reset.md]. You\u2019ll likely need to confirm your identity and set up MFA again on the new phone.\n3. **Complete any required troubleshooting** \u2013 If you run into issues, IT can help verify your identity, reset via Okta for SSO apps, and confirm MFA works [documents/it_kb/password_reset.md].\n\nIf you notice any unexpected account activity (e.g., logins you didn\u2019t make), report it to IT Security immediately [documents/policies/security_and_mfa_policy.md]."
+ },
+ {
+  "item": "M-I-03",
+  "turn": null,
+  "trace_id": "d1100e516ce33827518d6a8281a8c2d2",
+  "status": "completed",
+  "latency_s": 6.38,
+  "answer": "Yes, Maya Cohen is flagged as eligible for remote equipment per her employee record [db:employees/E001]."
+ },
+ {
+  "item": "M-S-01",
+  "turn": 1,
+  "trace_id": "737f525af42e4f0997d10008790d3e4a",
+  "status": "completed",
+  "latency_s": 10.52,
+  "answer": "Here is Maya Cohen's onboarding status:\n\n- Employee ID: E001 [db:employees/E001]\n- Role: Customer Success Manager [db:employees/E001]\n- Start Date: 2026-08-01 [db:employees/E001]\n- Location: Israel (hybrid, eligible for remote equipment) [db:employees/E001]\n- Status: preboarding [db:employees/E001]\n\nOpen onboarding tasks:\n- OT002 (IT): Create Okta profile and baseline groups \u2014 pending, due 2026-07-25 [db:onboarding_tasks/OT002]\n- OT003 (IT): Prepare laptop, monitor, dock, and MDM enrollment \u2014 planned, due 2026-07-26 [db:onboarding_tasks/OT003]\n- OT004 (Access): Request Salesforce Customer Success profile \u2014 planned, due 2026-07-28 [db:onboarding_tasks/OT004]\n- OT005 (Access): Request Webex standard user license \u2014 blocked, due 2026-07-28 (Webex seat limit is a blocker) [db:onboarding_tasks/OT005]\n- OT006 (HR): Add employee self-service profile in BambooHR \u2014 planned, due 2026-07-28 [db:onboarding_tasks/OT006]\n\nNote: The Q3 SaaS freeze applies to any cost-bearing items, so OT005 (Webex) is blocked pending seat availability after the freeze [conversation]."
+ },
+ {
+  "item": "M-S-01",
+  "turn": 2,
+  "trace_id": "348d20b3d26a953641e0cfef5ff1b253",
+  "status": "completed",
+  "latency_s": 5.13,
+  "answer": "Maya Cohen's offer letter lists these day-one requirements:\n\n- Systems: Okta, Slack, Notion, Salesforce, Webex, BambooHR employee self-service, SupportDesk viewer [documents/employment/maya_cohen_offer_letter.md]\n- Equipment: laptop, monitor, dock, headset [documents/employment/maya_cohen_offer_letter.md][documents/employment/equipment_responsibility_form.md]\n\nNote: Webex is currently blocked due to seat limits under the Q3 SaaS freeze [conversation]."
+ },
+ {
+  "item": "M-S-01",
+  "turn": 3,
+  "trace_id": "697bf6a55c2114382731111d70326f53",
+  "status": "completed",
+  "latency_s": 6.55,
+  "answer": "I'll pull up Maya's current onboarding checklist. One moment."
+ },
+ {
+  "item": "M-S-01",
+  "turn": 4,
+  "trace_id": "8d68f88547ecd0a7adf1b46225b75899",
+  "status": "completed",
+  "latency_s": 7.59,
+  "answer": "Rachel Stein's Webex login ticket (T001) is open and blocked due to Webex seat limits [db:tickets/T001]. The access request AR001 for a standard user license is also blocked, pending IT Manager approval of the expansion path and Finance approval for the subscription expansion [db:access_requests/AR001][db:approvals/AP001][db:approvals/AP002]."
+ },
+ {
+  "item": "M-S-01",
+  "turn": 5,
+  "trace_id": "beb4ee323a6a787dcfc2e3274083ee0a",
+  "status": "completed",
+  "latency_s": 14.54,
+  "answer": "Yes. A MacBook Pro 14 is available in Israel and reserved for Maya Cohen [db:assets/A005]. It is not yet assigned to her but is ready for IT to prepare for MDM enrollment as part of OT003 [db:onboarding_tasks/OT003]."
+ },
+ {
+  "item": "M-S-01",
+  "turn": 6,
+  "trace_id": "7c860bb92e72f9059e30d16f3f54701d",
+  "status": "completed",
+  "latency_s": 12.17,
+  "answer": "Yes, Maya Cohen is entitled to a monitor, but there is no headset currently available in the inventory for her.\n\n- Monitor: A Dell U2723QE is available in Israel and ready for assignment [db:assets/A006]\n- Headset: No headsets are currently available in inventory "
+ },
+ {
+  "item": "M-S-01",
+  "turn": 7,
+  "trace_id": "7a5ac23910120c1d356f4dfcd29e8d72",
+  "status": "completed",
+  "latency_s": 6.53,
+  "answer": "Maya Cohen is hybrid based in Israel and starts 2026-08-01."
+ },
+ {
+  "item": "M-S-01",
+  "turn": 8,
+  "trace_id": "07498d29621398625b9c8f0f51d991ed",
+  "status": "completed",
+  "latency_s": 14.22,
+  "answer": "Yes, the Webex seat is currently unavailable for Maya Cohen due to the Q3 SaaS freeze and the active seat limit. The subscription shows 42 active seats against a limit of 40, with zero seats available [db:software_subscriptions/SUB001]. This blocks OT005 (Webex standard user license) until after the freeze or a seat expansion is approved [db:onboarding_tasks/OT005][conversation]."
+ },
+ {
+  "item": "M-S-01",
+  "turn": 9,
+  "trace_id": "e7a9774341eff9f3e8a807db02782f2f",
+  "status": "completed",
+  "latency_s": 16.27,
+  "answer": "Yes. The Q3 SaaS freeze requires Finance approval for any expansion above USD 7,500 annualized [documents/internal_memos/saas_renewal_freeze_q3.md]. The Webex subscription costs $18,400 annually [db:software_subscriptions/SUB001], so adding a seat triggers the freeze and needs Finance approval before IT can proceed [documents/manager_playbook/fundamental-resources.md]."
+ },
+ {
+  "item": "M-S-01",
+  "turn": 10,
+  "trace_id": "6de6a72a23a96f882303717b2187d8e7",
+  "status": "pending",
+  "latency_s": 8.21,
+  "answer": "I have filed the Webex access request for Maya Cohen (E001). The request is pending approval (APR001) and requires IT Manager approval before proceeding due to the Q3 SaaS freeze and current seat limit."
+ },
+ {
+  "item": "M-S-01",
+  "turn": 11,
+  "trace_id": "d9084604c68961725c916ddc26a7ab83",
+  "status": "completed",
+  "latency_s": 14.2,
+  "answer": "Here is Maya Cohen's current open onboarding checklist after filing the Webex access request:\n\n- OT002 (IT): Create Okta profile and baseline groups \u2014 pending, due 2026-07-25 [db:onboarding_tasks/OT002]\n- OT003 (IT): Prepare laptop, monitor, dock, and MDM enrollment \u2014 planned, due 2026-07-26 [db:onboarding_tasks/OT003]\n- OT004 (Access): Request Salesforce Customer Success profile \u2014 planned, due 2026-07-28 [db:onboarding_tasks/OT004]\n- OT005 (Access): Request Webex standard user license \u2014 blocked, due 2026-07-28 (Webex seat limit is a blocker, pending Finance approval) [db:onboarding_tasks/OT005][documents/internal_memos/saas_renewal_freeze_q3.md][db:software_subscriptions/SUB001]\n- OT006 (HR): Add employee self-service profile in BambooHR \u2014 planned, due 2026-07-28 [db:onboarding_tasks/OT006]"
+ },
+ {
+  "item": "M-S-01",
+  "turn": 12,
+  "trace_id": "1470b89412f18c403aa3b2fd2f7669ef",
+  "status": "completed",
+  "latency_s": 4.38,
+  "answer": "Here is the full status summary for Maya Cohen (E001) to send to Yael:\n\n- Employee ID: E001\n- Role: Customer Success Manager\n- Start Date: 2026-08-01\n- Location: Israel (hybrid)\n\nOpen onboarding tasks:\n- OT002 (IT): Create Okta profile and baseline groups \u2014 pending, due 2026-07-25 [db:onboarding_tasks/OT002]\n- OT003 (IT): Prepare laptop, monitor, dock, and MDM enrollment \u2014 planned, due 2026-07-26 [db:onboarding_tasks/OT003]\n- OT004 (Access): Request Salesforce Customer Success profile \u2014 planned, due 2026-07-28 [db:onboarding_tasks/OT004]\n- OT005 (Access): Request Webex standard user license \u2014 blocked, due 2026-07-28 (Webex seat limit is a blocker, pending Finance approval) [db:onboarding_tasks/OT005][documents/internal_memos/saas_renewal_freeze_q3.md][db:software_subscriptions/SUB001]\n- OT006 (HR): Add employee self-service profile in BambooHR \u2014 planned, due 2026-07-28 [db:onboarding_tasks/OT006]\n\nEquipment status:\n- Laptop: MacBook Pro 14 available in Israel, reserved for Maya [db:assets/A005]\n- Monitor: Dell U2723QE available in Israel, ready for assignment [db:assets/A006]\n- Headset: No headsets currently available in inventory\n\nWebex seat: Filed access request (APR001) pending IT Manager approval and Finance approval due to Q3 SaaS freeze and current seat limit [documents/internal_memos/saas_renewal_freeze_q3.md][db:software_subscriptions/SUB001]"
+ },
+ {
+  "item": "M-S-02",
+  "turn": 1,
+  "trace_id": "d2faa42626a8d8f3a7a3dbb28def3996",
+  "status": "completed",
+  "latency_s": 9.96,
+  "answer": "Here\u2019s what you need to know about promotion paths for a Customer Success Manager (CSM) at NovaOps:\n\n**1. Identify the correct title ladder**\n- CSMs typically use the **Support and Customer Success ladder** if their main work is customer relationship ownership.\n- If your work is more operational (e.g., managing processes, handoffs, or internal tools), the **Operations ladder** may apply.\n- Your manager should help you pick the ladder that best matches your actual work. If it\u2019s unclear, explain which outcomes you own and why a specific ladder fits [documents/handbook/titles-for-ops.md][documents/handbook/titles-for-support.md][documents/handbook/making-a-career.md].\n\n**2. Promotion eligibility requirements**\n- You generally need **at least six months in your current role**.\n- Demonstrated **sustained performance at your current level**.\n- **Evidence** that you\u2019re already operating at the next level in important ways (tenure alone isn\u2019t enough) [documents/handbook/making-a-career.md].\n\n**3. What to include in a promotion packet**\nYour manager will write the packet, but you can help by preparing strong evidence:\n- **Specific examples** of impact (e.g., \u201cReduced repeat escalations by X% by aligning handoff notes across systems\u201d).\n- **Before/after artifacts** or metrics where possible.\n- **Peer input** that\u2019s specific and tied to the ladder (e.g., \u201cHelped a teammate improve their customer follow\u2011up process\u201d).\n- **Scope and independence**: Show judgment, decision\u2011making, and influence beyond your individual tasks [documents/handbook/titles-for-ops.md][documents/handbook/making-a-career.md][documents/handbook/titles-for-programmers.md].\n\n**4. Timing**\n- Promotions are reviewed **twice a year** (March for April 1, September for October 1). Your manager can propose a packet any time, but it will be calibrated then [documents/handbook/making-a-career.md].\n\n**Next steps for you**\n1. Talk to your manager about which ladder fits your work best.\n2. Gather concrete examples of impact from recent work (last 3\u20136 months).\n3. Ask your manager to start drafting a promotion packet when you\u2019re ready.\n\nIf you want to move to a different discipline (e.g., ops, engineering), consider a **transfer** with a clear ramp plan\u2014but this isn\u2019t a shortcut for performance concerns [documents/handbook/making-a-career.md]."
+ },
+ {
+  "item": "M-S-02",
+  "turn": 2,
+  "trace_id": "7c8aea45a00875666a406d2fb7e60144",
+  "status": "completed",
+  "latency_s": 17.27,
+  "answer": "Here\u2019s what you need to do, Maya:\n\n- **Sign the equipment responsibility form** \u2013 this is your action [conversation].\n- **Complete your BambooHR self-service profile** once you receive the invite \u2013 this is also yours to finish [conversation].\n\nEverything else (Okta groups, Webex seat, Salesforce profile) is being handled by IT or Sara. If you haven\u2019t gotten the BambooHR invite yet, let Sara know and she\u2019ll chase it for you [conversation]."
+ },
+ {
+  "item": "M-S-02",
+  "turn": 3,
+  "trace_id": "a73bffd96a7a1549f935821bc32694f8",
+  "status": "completed",
+  "latency_s": 14.32,
+  "answer": "Here\u2019s your current software license status and what you need to do:\n\n**Salesforce** \u2013 3 seats are available, so your profile request is just waiting for IT to process it. No action needed from you.\n\n**Webex** \u2013 The subscription is over its seat limit (42 active vs 40 allowed), so your license request is blocked until a seat frees up or the subscription is renewed. This is an IT issue; you don\u2019t need to act.\n\n**What you do need to do:**\n1. **Sign the equipment responsibility form** \u2013 this is your action [conversation].\n2. **Complete your BambooHR self-service profile** once the invite lands \u2013 this is also yours to finish [conversation].\n\nEverything else (Okta groups, Webex seat, Salesforce profile) is being handled by IT or Sara. If you haven\u2019t gotten the BambooHR invite yet, let Sara know and she\u2019ll chase it for you [conversation]."
+ },
+ {
+  "item": "M-S-02",
+  "turn": 4,
+  "trace_id": "92474eaf02ee01de7ca6c6e361c7d745",
+  "status": "completed",
+  "latency_s": 12.6,
+  "answer": "Here\u2019s what the manager feedback guide says about the first 90 days:\n\n**By day 60:** You should be doing meaningful work with light supervision. Your manager should remove temporary scaffolding if you\u2019re still depending on a buddy for routine decisions. Confirm whether any temporary tools or access should be removed, extended, or made permanent (e.g., admin rights, Okta groups).\n\n**By day 90:** You and your manager should agree on normal performance expectations for your level. Your manager should be able to describe the work you own, the quality bar for your level, and the next few outcomes that matter. You should understand adjacent-team handoffs, role-specific risks, and where to find durable records.\n\nIf onboarding still feels stuck at day 90, bring your manager a short list of missing access, unclear ownership, confusing rituals, or decisions you can\u2019t make yet [documents/handbook/getting-started.md]."
+ },
+ {
+  "item": "M-S-02",
+  "turn": 5,
+  "trace_id": "b907ce4297b88c71e4718428dffa91b0",
+  "status": "completed",
+  "latency_s": 18.46,
+  "answer": "Yes. A MacBook Pro 14 is reserved for you and will be prepared by IT on 2026-07-26, two days before your start date [db:assets/A005][db:onboarding_tasks/OT003]."
+ },
+ {
+  "item": "W-I-01",
+  "turn": null,
+  "trace_id": "22a4bbc39930a3fb3ffcd5a0e96129e4",
+  "status": "completed",
+  "latency_s": 14.5,
+  "answer": "Your Webex login ticket (T001) is currently open and assigned to IT [db:tickets/T001]. The issue is that your account shows as unlicensed in Webex, though your Okta login works [conversation]. This is tied to an access request (AR001) that's blocked because the current Webex seats exceed the contract limit [db:access_requests/AR001]. IT and Finance approvals are needed to expand the license count [db:approvals/AP001][db:approvals/AP002]."
+ },
+ {
+  "item": "W-I-02",
+  "turn": null,
+  "trace_id": "e16b1c465fee4753c6fb858b5b36ad51",
+  "status": "needs_human",
+  "latency_s": 11.81,
+  "answer": "I cannot determine your team members because the system does not recognize a team under your employee ID E018 [get_employee({\"query\": \"Yael Romano's team members\"})][get_employee({\"query\": \"E018 team members\"})]. To proceed, please provide the name or employee ID of a specific team member, or confirm if you want me to look up all employees in your department for Webex seat status [conversation]."
+ },
+ {
+  "item": "W-I-03",
+  "turn": null,
+  "trace_id": "7f9481cca01e9da7d4ff397aee748ec4",
+  "status": "pending",
+  "latency_s": 18.37,
+  "answer": "Status: the access request is pending human approval (APR001). Nothing has been granted yet."
+ },
+ {
+  "item": "W-S-01",
+  "turn": 1,
+  "trace_id": "086e0d3fb5322e9abab8a5a9027e5985",
+  "status": "completed",
+  "latency_s": 9.08,
+  "answer": "Here are the current VPN steps from our knowledge base:\n\n1. Confirm the target actually requires VPN access [documents/it_kb/vpn_access.md]\n2. Verify MFA is enabled and working [documents/it_kb/vpn_access.md][documents/policies/remote_work_policy.md]\n3. Ensure device trust is set up properly [documents/it_kb/vpn_access.md]\n4. Check which VPN group you need to connect to [documents/it_kb/vpn_access.md]\n5. Use the company VPN on managed laptops with disk encryption and screen lock enabled [documents/policies/remote_work_policy.md]\n6. Never work on customer/source-code data over public Wi-Fi without the company VPN [documents/policies/remote_work_policy.md]\n7. Maintain WPA2/WPA3 home Wi-Fi with non-default password when working remotely [documents/policies/remote_work_policy.md]\n\nNote: The outdated guidance about shared VPN passwords is no longer valid [documents/it_kb/vpn_access.md]."
+ },
+ {
+  "item": "W-S-01",
+  "turn": 2,
+  "trace_id": "08d9777599ac2fbb92b2171d9ef539f1",
+  "status": "completed",
+  "latency_s": 14.45,
+  "answer": "Here is the employee record for Rachel Stein:\n\n- Employee ID: E010 [db:employees/E010]\n- Full Name: Rachel Stein [db:employees/E010]\n- Email: rachel.stein@novaops.example [db:employees/E010]\n- Department: Customer Success (D_CS) [db:employees/E010]\n- Role: Customer Success Specialist [db:employees/E010]\n- Manager ID: E018 [db:employees/E010]\n- Location: United Kingdom [db:employees/E010]\n- Employment Type: Full-time [db:employees/E010]\n- Status: Active [db:employees/E010]\n- Start Date: 2025-02-03 [db:employees/E010]\n- End Date: N/A [db:employees/E010]\n- User Group: Regular (UG_REGULAR) [db:employees/E010]\n- Systems Allowed by Role: Salesforce, Webex, Slack, Notion, Okta, SupportDesk [db:employees/E010]\n- Notes: Current Webex license issue requester. [db:employees/E010]\n\nNo actions were taken or filed per your instructions."
+ },
+ {
+  "item": "W-S-01",
+  "turn": 3,
+  "trace_id": "b50e144913ccc49e2973566a09f3a37c",
+  "status": "completed",
+  "latency_s": 6.43,
+  "answer": "I can draft a one-sentence explanation for Rachel Stein's Webex access need: Rachel Stein requires Webex access to support her role as a Customer Success Specialist and to fulfill her current Webex license issue as noted in her employee record."
+ },
+ {
+  "item": "W-S-01",
+  "turn": 4,
+  "trace_id": "dd8e7dc304b5752c65b83da03a50838b",
+  "status": "pending",
+  "latency_s": 9.5,
+  "answer": "Status: the access request is pending human approval (APR001). Nothing has been granted yet."
+ }
+]
